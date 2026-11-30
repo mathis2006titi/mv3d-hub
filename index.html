@@ -8,11 +8,9 @@
   <meta name="apple-mobile-web-app-title" content="MV3D Hub" />
   <meta name="theme-color" content="#0B1120" />
   <title>MV3D · Hub Commercial & Production</title>
-  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -45,7 +43,6 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Highlighted variable token inside messages */
     .var-token {
       background-color: rgba(249, 115, 22, 0.16);
       color: #FDBA74;
@@ -58,10 +55,7 @@
       -webkit-box-decoration-break: clone;
     }
 
-    input[type="range"] {
-      accent-color: #F97316;
-    }
-
+    input[type="range"] { accent-color: #F97316; }
     input[type="date"]::-webkit-calendar-picker-indicator {
       filter: invert(0.8);
       cursor: pointer;
@@ -71,9 +65,7 @@
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .animate-fade-in {
-      animation: fadeIn 0.2s ease-out forwards;
-    }
+    .animate-fade-in { animation: fadeIn 0.2s ease-out forwards; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col pb-24 md:pb-10 selection:bg-brand-500/30 selection:text-brand-200">
@@ -106,7 +98,7 @@
         </button>
         <button data-tab="devis" class="nav-tab-desktop px-3.5 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-          Suivi Devis
+          Suivi Devis & Relances
           <span id="badge-relances-desktop" class="hidden text-[11px] font-bold px-1.5 py-0.2 rounded-full bg-brand-500 text-slate-950">0</span>
         </button>
         <button data-tab="calculateurs" class="nav-tab-desktop px-3.5 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2">
@@ -138,10 +130,9 @@
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7">
 
     <!-- ====================================================== -->
-    <!-- VUE 1 : MESSAGES (PAR DÉFAUT)                          -->
+    <!-- VUE 1 : MESSAGES                                       -->
     <!-- ====================================================== -->
     <section id="view-messages" class="view-section space-y-5 animate-fade-in">
-      <!-- Relance context banner (shown when triggered from CRM) -->
       <div id="relance-context-banner" class="hidden bg-brand-500/10 border border-brand-500/30 rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <div class="w-9 h-9 rounded-xl bg-brand-500 text-slate-950 flex items-center justify-center shrink-0">
@@ -152,9 +143,14 @@
             <p class="text-xs text-slate-300" id="relance-banner-sub">Champs pré-remplis et message filtré automatiquement.</p>
           </div>
         </div>
-        <button id="btn-clear-relance-banner" class="text-xs font-semibold text-brand-300 hover:text-white bg-slate-900 border border-brand-500/30 px-3 py-1.5 rounded-lg transition">
-          Afficher tous les messages
-        </button>
+        <div class="flex items-center gap-2">
+          <button id="btn-confirm-relanced-banner" class="text-xs font-bold text-slate-950 bg-brand-500 hover:bg-brand-400 px-3 py-1.5 rounded-lg transition shadow-sm">
+            ✓ Marquer relancé aujourd'hui
+          </button>
+          <button id="btn-clear-relance-banner" class="text-xs font-semibold text-slate-300 hover:text-white bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-lg transition">
+            Tous les scripts
+          </button>
+        </div>
       </div>
 
       <!-- Quick Personalization Bar -->
@@ -221,33 +217,27 @@
           </button>
         </div>
 
-        <!-- Category Filter Pills -->
-        <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-          <!-- Rendered via JS -->
-        </div>
+        <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
       </div>
 
-      <!-- Result count -->
+      <!-- Result count & reset all scripts button -->
       <div class="flex items-center justify-between text-xs text-slate-400 px-1">
-        <span id="msg-count-label">23 scripts prêts à copier</span>
-        <span>Les favoris ★ apparaissent en premier</span>
+        <span id="msg-count-label">Scripts prêts à copier</span>
+        <button id="btn-reset-all-scripts" class="hover:text-rose-400 transition underline underline-offset-2">Réinitialiser tous les scripts par défaut</button>
       </div>
 
       <!-- Messages Grid -->
-      <div id="messages-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <!-- Rendered via JS -->
-      </div>
+      <div id="messages-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
     <!-- ====================================================== -->
-    <!-- VUE 2 : SUIVI DES DEVIS (MINI-CRM)                     -->
+    <!-- VUE 2 : SUIVI DES DEVIS & CALCUL DES RELANCES          -->
     <!-- ====================================================== -->
     <section id="view-devis" class="view-section hidden space-y-5 animate-fade-in">
-      <!-- Top Title & Actions -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 class="font-display font-extrabold text-xl sm:text-2xl text-white">Suivi des devis 3D</h1>
-          <p class="text-sm text-slate-400">Ouvre mardi et jeudi pendant 10 min et traite uniquement les relances du jour.</p>
+          <h1 class="font-display font-extrabold text-xl sm:text-2xl text-white">Suivi des devis & Relances automatiques</h1>
+          <p class="text-sm text-slate-400">Le système calcule automatiquement ta prochaine date d'action selon ton historique de relances.</p>
         </div>
         <div class="flex items-center gap-2">
           <button id="btn-export-csv" class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 hover:bg-slate-800 text-slate-200 text-sm font-semibold transition flex items-center gap-2">
@@ -269,7 +259,7 @@
           <p id="kpi-pending-count" class="text-xs text-slate-400 mt-0.5">0 devis ouverts</p>
         </div>
         <div class="bg-brand-500/10 border border-brand-500/30 rounded-2xl p-4">
-          <p class="text-xs font-semibold text-brand-400 uppercase tracking-wider">À relancer</p>
+          <p class="text-xs font-semibold text-brand-400 uppercase tracking-wider">À relancer aujourd'hui</p>
           <p id="kpi-to-followup" class="font-display font-extrabold text-2xl text-brand-400 mt-1">0</p>
           <p class="text-xs text-brand-300/80 mt-0.5">Action recommandée</p>
         </div>
@@ -285,10 +275,10 @@
         </div>
       </div>
 
-      <!-- Add / Edit Quote Form (collapsible) -->
+      <!-- Add / Edit Quote Form -->
       <form id="quote-form" class="hidden bg-slate-900 border border-brand-500/40 rounded-2xl p-4 sm:p-5 shadow-lg space-y-4">
         <div class="flex items-center justify-between">
-          <h2 id="quote-form-title" class="font-display font-bold text-base text-white">Ajouter un devis à suivre</h2>
+          <h2 id="quote-form-title" class="font-display font-bold text-base text-white">Ajouter un devis</h2>
           <button type="button" id="btn-cancel-quote" class="text-xs font-semibold text-slate-400 hover:text-white">Fermer</button>
         </div>
         <input type="hidden" id="q-id" />
@@ -298,7 +288,7 @@
             <input id="q-client" type="text" required placeholder="Ex: Julien Martin" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-700 bg-slate-950 text-white focus:border-brand-500 outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">Téléphone / Contact</label>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Téléphone / WhatsApp</label>
             <input id="q-contact" type="text" placeholder="Ex: 06 12 34 56 78" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-700 bg-slate-950 text-white focus:border-brand-500 outline-none" />
           </div>
           <div>
@@ -310,7 +300,7 @@
             <input id="q-montant" type="number" min="0" step="1" required placeholder="380" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-700 bg-slate-950 text-white focus:border-brand-500 outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">Date d'envoi *</label>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Date d'envoi du devis *</label>
             <input id="q-date" type="date" required class="w-full px-3 py-2 text-sm rounded-xl border border-slate-700 bg-slate-950 text-white focus:border-brand-500 outline-none" />
           </div>
           <div>
@@ -322,8 +312,13 @@
             </select>
           </div>
           <div class="sm:col-span-2 lg:col-span-3">
-            <label class="block text-xs font-semibold text-slate-300 mb-1">Raison / Notes (blocage, matière, délai...)</label>
-            <input id="q-note" type="text" placeholder="Ex: Attend validation de son associé, hésite sur la couleur..." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-700 bg-slate-950 text-white focus:border-brand-500 outline-none" />
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Historique des dates de relances effectuées (séparées par des virgules YYYY-MM-DD)</label>
+            <input id="q-relances" type="text" placeholder="Ex: 2026-11-20, 2026-11-24" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-700 bg-slate-950 text-white focus:border-brand-500 outline-none font-mono" />
+            <p class="text-[11px] text-slate-400 mt-1">Laisse vide si pas encore relancé, ou clique sur « Marquer relancé aujourd'hui » sur la carte du devis.</p>
+          </div>
+          <div class="sm:col-span-2 lg:col-span-3">
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Notes / Détails</label>
+            <input id="q-note" type="text" placeholder="Ex: Hésite sur la couleur, attend le retour de son associé..." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-700 bg-slate-950 text-white focus:border-brand-500 outline-none" />
           </div>
         </div>
         <div class="flex justify-end gap-2 pt-1">
@@ -337,14 +332,13 @@
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
         <button data-qfilter="all" class="qfilter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition">Tous</button>
         <button data-qfilter="en_attente" class="qfilter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition">En attente</button>
+        <button data-qfilter="urgent" class="qfilter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition">🚨 À faire aujourd'hui / En retard</button>
         <button data-qfilter="signe" class="qfilter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition">Signés</button>
         <button data-qfilter="perdu" class="qfilter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition">Perdus</button>
       </div>
 
       <!-- Quotes List -->
-      <div id="quotes-container" class="space-y-3">
-        <!-- Rendered via JS -->
-      </div>
+      <div id="quotes-container" class="space-y-3"></div>
     </section>
 
     <!-- ====================================================== -->
@@ -357,7 +351,7 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-        <!-- CALCULATEUR 1 : L'argent qui dort dans tes devis -->
+        <!-- CALCULATEUR 1 -->
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-5">
           <div>
             <span class="text-[11px] font-bold uppercase tracking-wider text-brand-400 bg-brand-500/15 border border-brand-500/30 px-2.5 py-1 rounded-full">Potentiel commercial</span>
@@ -394,7 +388,6 @@
             </div>
           </div>
 
-          <!-- Result Box -->
           <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 space-y-4">
             <div>
               <p class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Total qui dort dans tes devis</p>
@@ -420,7 +413,7 @@
           </div>
         </div>
 
-        <!-- CALCULATEUR 2 : Marge réelle d'un projet 3D -->
+        <!-- CALCULATEUR 2 -->
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-5">
           <div>
             <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400 bg-cyan-500/15 border border-cyan-500/30 px-2.5 py-1 rounded-full">Rentabilité atelier</span>
@@ -499,7 +492,6 @@
               </div>
             </div>
 
-            <!-- Cost breakdown bar -->
             <div class="space-y-1.5">
               <div class="w-full h-3 rounded-full bg-slate-800 overflow-hidden flex" id="c2-bar"></div>
               <div class="flex flex-wrap gap-x-3 gap-y-1 text-[11px] font-medium text-slate-300" id="c2-legend"></div>
@@ -510,10 +502,9 @@
     </section>
 
     <!-- ====================================================== -->
-    <!-- VUE 4 : PLAYBOOK 3D + CHECKLIST + OBJECTIF 4 MOIS      -->
+    <!-- VUE 4 : PLAYBOOK 3D                                    -->
     <!-- ====================================================== -->
     <section id="view-playbook" class="view-section hidden space-y-6 animate-fade-in">
-      <!-- Intro Hero -->
       <div class="bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 rounded-3xl p-6 sm:p-8 relative overflow-hidden">
         <div class="relative z-10 max-w-3xl space-y-3">
           <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-brand-400 bg-brand-500/15 border border-brand-500/30 px-3 py-1 rounded-full">MV3D · Méthode Terrain</span>
@@ -541,13 +532,11 @@
           <button id="btn-edit-goal" class="hidden text-xs font-semibold text-brand-400 hover:text-brand-300 px-3 py-1.5 rounded-lg bg-brand-500/10 border border-brand-500/30">Modifier</button>
         </div>
 
-        <!-- Goal Display Mode -->
         <div id="goal-display" class="hidden bg-brand-500/10 border border-brand-500/30 rounded-xl p-4 space-y-1.5">
           <p id="goal-display-text" class="font-display font-bold text-base sm:text-lg text-white"></p>
           <p id="goal-display-meta" class="text-xs font-semibold text-brand-300"></p>
         </div>
 
-        <!-- Goal Form Mode -->
         <form id="goal-form" class="space-y-3">
           <textarea id="goal-input" rows="2" placeholder="Ex : Atteindre 6 000 €/mois de CA d'ici mars en relançant 100 % des devis et en prenant 40 % d'acompte systématique." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-700 bg-slate-950 text-white placeholder-slate-500 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none"></textarea>
           <div class="flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
@@ -574,69 +563,62 @@
         <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
           <div id="checklist-progress-bar" class="h-full bg-brand-500 transition-all duration-300" style="width: 0%"></div>
         </div>
-        <div id="checklist-items" class="space-y-2.5">
-          <!-- Rendered via JS -->
-        </div>
+        <div id="checklist-items" class="space-y-2.5"></div>
       </div>
 
       <!-- 2-Part Playbook Grid -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- PARTIE 1 -->
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-5">
           <div class="border-b border-slate-800 pb-3">
             <span class="text-xs font-bold uppercase tracking-wider text-brand-400">Partie 1</span>
             <h2 class="font-display font-extrabold text-xl text-white mt-0.5">Signer plus de devis</h2>
           </div>
-
           <div class="space-y-3.5 text-sm text-slate-300 leading-relaxed">
             <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800">
               <h3 class="font-bold text-white mb-1">1. La règle des 10 derniers devis</h3>
-              <p>Ne remonte pas 6 mois en arrière ce soir. Prends tes 10 derniers devis sans réponse dans tes mails, Insta ou WhatsApp et ajoute-les dans <strong class="text-white">Suivi Devis</strong>. Compte 20 minutes max.</p>
+              <p>Ne remonte pas 6 mois en arrière ce soir. Prends tes 10 derniers devis sans réponse et ajoute-les dans <strong class="text-white">Suivi Devis</strong>. Compte 20 minutes max.</p>
             </div>
             <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800">
               <h3 class="font-bold text-white mb-1">2. Relances structurées (2 × 10 min / semaine)</h3>
-              <p>Mets deux alarmes dans ton iPhone (ex : <strong class="text-white">mardi et jeudi à 18h10</strong>). Clique sur <strong class="text-brand-400">Relancer →</strong> et envoie le bon script (J+2, J+5, J+10 ou J+20).</p>
+              <p>Mets deux alarmes récurrentes (ex : <strong class="text-white">mardi et jeudi à 18h10</strong>). Suis les alertes du tableau de bord et envoie le bon script calculé.</p>
             </div>
             <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800">
               <h3 class="font-bold text-white mb-1">3. Acompte 30 à 50 % systématique</h3>
-              <p>L'acompte couvre la matière, les composants (LEDs, inserts, peinture) et ton temps CAO. <strong class="text-white">Zéro impression lancée sans acompte encaissé.</strong></p>
+              <p>L'acompte couvre la matière, les consommables et ton temps CAO. <strong class="text-white">Zéro impression lancée sans acompte encaissé.</strong></p>
             </div>
             <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800">
               <h3 class="font-bold text-white mb-1">4. Objections : retire un poste, jamais ta marge</h3>
-              <p>S'il dit « c'est trop cher », ne fais pas une remise gratuite. Retire un vrai poste : passer en brut sans ponçage/peinture, réduire l'échelle ou simplifier la finition.</p>
+              <p>S'il dit « c'est trop cher », ne fais pas de remise gratuite. Retire un poste : passer en brut sans ponçage/peinture ou réduire l'échelle.</p>
             </div>
           </div>
         </div>
 
-        <!-- PARTIE 2 -->
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-5">
           <div class="border-b border-slate-800 pb-3">
             <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">Partie 2</span>
             <h2 class="font-display font-extrabold text-xl text-white mt-0.5">Garder la marge sur chaque projet</h2>
           </div>
-
           <div class="space-y-3.5 text-sm text-slate-300 leading-relaxed">
             <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800">
               <h3 class="font-bold text-white mb-1">5. Suis tes heures CAO, machine et post-traitement</h3>
-              <p>Avant chaque gros projet, passe-le dans le <strong class="text-white">Calculateur 3D</strong> avec 15 % de sécurité ratés. Ce qui mange la marge, ce sont les heures CAO et de finition non comptées.</p>
+              <p>Passe chaque commande dans le <strong class="text-white">Calculateur 3D</strong> avec 15 % de sécurité ratés. Les heures CAO et de finition oubliées rongent la marge.</p>
             </div>
             <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800">
               <h3 class="font-bold text-white mb-1">6. Validation écrite avant lancement</h3>
-              <p>Envoie toujours une capture du modèle 3D avec les cotes principales et demande un <strong class="text-white">« OK pour impression »</strong> écrit. Ça évite 90 % des réimpressions à tes frais.</p>
+              <p>Envoie une capture 3D avec les cotes et demande un <strong class="text-white">« OK pour impression »</strong> écrit avant de lancer les plateaux.</p>
             </div>
             <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800">
               <h3 class="font-bold text-white mb-1">7. Zéro modification gratuite sans avenant</h3>
-              <p>Le client veut changer une cote ou ajouter un logo après validation ? Utilise le script <strong class="text-white">Supplément / Avenant</strong> et fais valider le surcoût avant de modifier le fichier.</p>
+              <p>Si le client change un détail après coup, utilise le script <strong class="text-white">Avenant</strong> pour faire approuver le surcoût matière et machine.</p>
             </div>
             <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800">
-              <h3 class="font-bold text-white mb-1">8. Contrôle qualité avant expédition</h3>
-              <p>Photo finale sous bonne lumière + vérification des cotes et finitions avant d'emballer. Une reprise évitée, c'est ta marge intacte et un avis 5 étoiles assuré.</p>
+              <h3 class="font-bold text-white mb-1">8. Contrôle qualité & avis</h3>
+              <p>Photo finale sous bonne lumière avant expédition et demande d'avis à J+3 pour alimenter ton portfolio.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
-
   </main>
 
   <!-- ==================== MOBILE BOTTOM NAV ==================== -->
@@ -660,7 +642,7 @@
     </button>
   </nav>
 
-  <!-- ==================== MODAL : SYNCHRO GITHUB GIST PRIVÉ ==================== -->
+  <!-- ==================== MODAL : SYNCHRO GITHUB GIST ==================== -->
   <div id="modal-sync" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-slate-900 rounded-2xl border border-slate-700/80 shadow-2xl w-full max-w-lg overflow-hidden animate-fade-in">
       <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
@@ -674,7 +656,6 @@
       </div>
 
       <div class="p-5 space-y-4">
-        <!-- Status Summary Box -->
         <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-1.5 text-xs">
           <div class="flex items-center justify-between">
             <span class="text-slate-400">État actuel :</span>
@@ -693,7 +674,6 @@
           </div>
         </div>
 
-        <!-- Token Input -->
         <div>
           <label for="sync-token-input" class="block text-xs font-semibold text-slate-300 mb-1">Token GitHub (PAT) *</label>
           <div class="relative">
@@ -703,28 +683,21 @@
             </button>
           </div>
           <p class="text-[11px] text-slate-400 mt-1.5 leading-relaxed">
-            Stocké <strong>uniquement sur cet appareil</strong> (jamais envoyé dans le Gist). Crée un token classic avec la permission <code class="text-brand-300 bg-slate-800 px-1 rounded">gist</code> cochée.
+            Stocké <strong>uniquement sur cet appareil</strong>. Crée un token classic avec la permission <code class="text-brand-300 bg-slate-800 px-1 rounded">gist</code>.
           </p>
         </div>
 
-        <!-- Optional Gist ID Input -->
         <div>
           <label for="sync-gist-input" class="block text-xs font-semibold text-slate-300 mb-1">ID du Gist (optionnel)</label>
-          <input id="sync-gist-input" type="text" autocomplete="off" placeholder="Laisse vide pour détection ou création auto" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-700 bg-slate-950 text-white placeholder-slate-500 focus:border-brand-500 outline-none font-mono" />
-          <p class="text-[11px] text-slate-400 mt-1">
-            Si vide, l'app cherche automatiquement <code class="text-slate-300">mv3d-hub-data.json</code> dans tes Gists privés ou en crée un nouveau.
-          </p>
+          <input id="sync-gist-input" type="text" autocomplete="off" placeholder="Laisse vide pour détection automatique" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-700 bg-slate-950 text-white placeholder-slate-500 focus:border-brand-500 outline-none font-mono" />
         </div>
 
-        <!-- Error feedback -->
         <div id="sync-error-box" class="hidden bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs rounded-xl p-3"></div>
 
-        <!-- Action Buttons -->
         <div class="space-y-2 pt-1">
           <button type="button" id="btn-sync-connect" class="w-full py-2.5 px-4 rounded-xl bg-brand-500 hover:bg-brand-400 text-slate-950 text-sm font-bold transition shadow-sm">
             Connecter & Synchroniser
           </button>
-
           <div class="grid grid-cols-2 gap-2">
             <button type="button" id="btn-sync-push" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition">
               ↑ Envoyer (Local → Gist)
@@ -733,7 +706,6 @@
               ↓ Récupérer (Gist → Local)
             </button>
           </div>
-
           <button type="button" id="btn-sync-disconnect" class="w-full py-2 px-3 rounded-xl text-rose-400 hover:bg-rose-500/10 text-xs font-semibold transition">
             Déconnecter cet appareil
           </button>
@@ -742,24 +714,25 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL : AJOUTER UN SCRIPT PERSO ==================== -->
-  <div id="modal-add-msg" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <!-- ==================== MODAL : CRÉER OU MODIFIER UN SCRIPT ==================== -->
+  <div id="modal-msg" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-slate-900 rounded-2xl border border-slate-700/80 shadow-2xl w-full max-w-lg overflow-hidden animate-fade-in">
       <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
-        <h3 class="font-display font-bold text-base text-white">Créer un script personnalisé</h3>
+        <h3 id="modal-msg-title" class="font-display font-bold text-base text-white">Créer un script</h3>
         <button id="btn-close-modal-msg" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
-      <form id="form-add-msg" class="p-5 space-y-4">
+      <form id="form-msg" class="p-5 space-y-4">
+        <input type="hidden" id="edit-msg-id" />
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-semibold text-slate-300 mb-1">Titre du script *</label>
-            <input id="custom-msg-title" type="text" required placeholder="Ex: Relance fichier STL manquant" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-700 bg-slate-950 text-white focus:border-brand-500 outline-none" />
+            <input id="input-msg-title" type="text" required placeholder="Ex: Relance fichier STL manquant" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-700 bg-slate-950 text-white focus:border-brand-500 outline-none" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-300 mb-1">Catégorie</label>
-            <select id="custom-msg-cat" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-700 bg-slate-950 text-white focus:border-brand-500 outline-none">
+            <select id="input-msg-cat" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-700 bg-slate-950 text-white focus:border-brand-500 outline-none">
               <option value="qualification">Prise de contact & Devis</option>
               <option value="relances">Relances (J+2 à J+20)</option>
               <option value="objections">Objections</option>
@@ -767,14 +740,20 @@
             </select>
           </div>
         </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">Quand l'utiliser (1 ligne)</label>
-          <input id="custom-msg-when" type="text" placeholder="Ex: Quand le client n'a pas encore envoyé son fichier 3D" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-700 bg-slate-950 text-white focus:border-brand-500 outline-none" />
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Quand l'utiliser (1 ligne)</label>
+            <input id="input-msg-when" type="text" placeholder="Ex: Quand le prospect tarde à envoyer son STL" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-700 bg-slate-950 text-white focus:border-brand-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Tag court (optionnel)</label>
+            <input id="input-msg-tag" type="text" placeholder="Ex: J+2, Avenant" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-700 bg-slate-950 text-white focus:border-brand-500 outline-none" />
+          </div>
         </div>
         <div>
           <div class="flex items-center justify-between mb-1">
             <label class="block text-xs font-semibold text-slate-300">Texte du message *</label>
-            <span class="text-[11px] text-slate-400">Insérer une variable :</span>
+            <span class="text-[11px] text-slate-400">Insérer variable :</span>
           </div>
           <div class="flex flex-wrap gap-1.5 mb-2">
             <button type="button" data-insert="{client}" class="insert-var-btn text-[11px] font-semibold px-2 py-0.5 rounded-md bg-brand-500/15 text-brand-300 border border-brand-500/30 hover:bg-brand-500/25">{client}</button>
@@ -785,7 +764,7 @@
             <button type="button" data-insert="{moi}" class="insert-var-btn text-[11px] font-semibold px-2 py-0.5 rounded-md bg-brand-500/15 text-brand-300 border border-brand-500/30 hover:bg-brand-500/25">{moi}</button>
             <button type="button" data-insert="{entreprise}" class="insert-var-btn text-[11px] font-semibold px-2 py-0.5 rounded-md bg-brand-500/15 text-brand-300 border border-brand-500/30 hover:bg-brand-500/25">{entreprise}</button>
           </div>
-          <textarea id="custom-msg-body" rows="4" required placeholder="Bonjour {client}, c'est {moi} de {entreprise}..." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-700 bg-slate-950 text-white focus:border-brand-500 outline-none"></textarea>
+          <textarea id="input-msg-body" rows="4" required placeholder="Bonjour {client}, c'est {moi} de {entreprise}..." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-700 bg-slate-950 text-white focus:border-brand-500 outline-none"></textarea>
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" id="btn-cancel-modal-msg" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-400 hover:bg-slate-800">Annuler</button>
@@ -803,20 +782,17 @@
     </div>
   </div>
 
-  <!-- ==================== JAVASCRIPT APPLICATION ==================== -->
+  <!-- ==================== JS APPLICATION ==================== -->
   <script>
     (function () {
       'use strict';
 
-      /* ============================================================
-         1. STORAGE & SYNC KEYS
-      ============================================================ */
       const STORAGE_KEYS = {
-        VARS: 'mv3d_vars_v2',
-        DATA: 'mv3d_hub_data_v2',
-        GIST_TOKEN: 'mv3d_gist_token_v2',
-        GIST_ID: 'mv3d_gist_id_v2',
-        LAST_SYNC: 'mv3d_last_sync_v2',
+        VARS: 'mv3d_vars_v3',
+        DATA: 'mv3d_hub_data_v3',
+        GIST_TOKEN: 'mv3d_gist_token_v3',
+        GIST_ID: 'mv3d_gist_id_v3',
+        LAST_SYNC: 'mv3d_last_sync_v3',
       };
       const GIST_FILENAME = 'mv3d-hub-data.json';
 
@@ -830,17 +806,11 @@
       }
 
       function saveJSON(key, value) {
-        try {
-          localStorage.setItem(key, JSON.stringify(value));
-        } catch (e) {}
+        try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
       }
 
       function loadStr(key, fallback = '') {
-        try {
-          return localStorage.getItem(key) || fallback;
-        } catch (e) {
-          return fallback;
-        }
+        try { return localStorage.getItem(key) || fallback; } catch (e) { return fallback; }
       }
 
       function saveStr(key, val) {
@@ -850,9 +820,32 @@
         } catch (e) {}
       }
 
-      /* ============================================================
-         2. DATA: CATEGORIES & 23 BUILT-IN 3D PRINTING SCRIPTS
-      ============================================================ */
+      function daysAgoISO(days) {
+        const d = new Date();
+        d.setDate(d.getDate() - days);
+        return d.toISOString().split('T')[0];
+      }
+
+      function addDaysToISO(isoDate, days) {
+        if (!isoDate) return '';
+        const parts = isoDate.split('-');
+        const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        d.setDate(d.getDate() + days);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function getDaysDifference(targetISODate) {
+        if (!targetISODate) return 0;
+        const parts = targetISODate.split('-');
+        const target = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        return Math.round((target - today) / (1000 * 60 * 60 * 24));
+      }
+
       const CATEGORIES = [
         { id: 'all', label: 'Tous', badgeClass: 'bg-slate-800 text-slate-300 border border-slate-700' },
         { id: 'favoris', label: '★ Favoris', badgeClass: 'bg-amber-500/15 text-amber-300 border border-amber-500/30' },
@@ -862,8 +855,7 @@
         { id: 'production', label: 'Production & Livraison 3D', badgeClass: 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' },
       ];
 
-      const DEFAULT_MESSAGES = [
-        // --- PRISE DE CONTACT & VALIDATION DEVIS ---
+      const DEFAULT_SCRIPTS_RAW = [
         {
           id: 'q1',
           category: 'qualification',
@@ -905,8 +897,6 @@ Est-ce qu'il reste un point technique ou de délai qui vous empêche de lancer l
           keywords: 'acompte validation paiement 40% bloquer creneau filament',
           body: `Très clair {client}, on valide le projet maintenant. Pour bloquer le créneau machine, commander la matière et lancer {projet}, l'acompte est de {acompte}. Dès qu'il est encaissé, je lance la production et je vous confirme la date de livraison.`
         },
-
-        // --- SÉQUENCE DE RELANCE ---
         {
           id: 'r1',
           category: 'relances',
@@ -948,7 +938,7 @@ Est-ce qu'il reste un point technique ou de délai qui vous empêche de lancer l
           category: 'relances',
           tag: 'J+10',
           title: 'J+10 — Obtenir une position (Choix 1 / 2 / 3)',
-          when: '10 jours après l’envoi sans retour clair — taux de réponse très élevé.',
+          when: '10 jours après l’envoi sans retour clair.',
           keywords: 'relance j+10 j10 choix 1 2 3 position dossier',
           body: `Bonjour {client}, le projet {projet} est toujours prévu ?
 Répondez simplement :
@@ -976,8 +966,6 @@ Comme ça je mets le dossier à jour de mon côté.`
           keywords: 'relance j+20 j20 vieux devis fermer classer dossier oui',
           body: `Bonjour {client}, c'est {moi} de {entreprise}. Je fais le dernier point sur votre devis pour {projet}. Sans retour de votre part, je classe le dossier {rappel}. Si le projet est toujours prévu, répondez simplement OUI et je vous rappelle.`
         },
-
-        // --- OBJECTIONS ---
         {
           id: 'o1',
           category: 'objections',
@@ -998,7 +986,7 @@ Comme ça je mets le dossier à jour de mon côté.`
           id: 'o3',
           category: 'objections',
           title: '« J’ai trouvé moins cher ailleurs » — Comparer les specs',
-          when: 'Un concurrent ou un particulier sur Leboncoin propose moins cher.',
+          when: 'Un concurrent propose moins cher.',
           keywords: 'objection moins cher concurrent pla petg abs cao finition qualite',
           body: `C'est normal de comparer. Sur l'impression 3D, l'écart vient souvent de 3 choses : est-ce que l'autre devis inclut bien la modélisation CAO, la même matière (ex: PETG/ABS plutôt que du PLA basique) et le même niveau de finition/solidité ? Sur quelle ligne précise vous avez le plus gros écart ?`
         },
@@ -1026,8 +1014,6 @@ Comme ça je mets le dossier à jour de mon côté.`
           keywords: 'objection je vous rappelle creneau horaire',
           body: `Pour éviter qu'on se loupe avec nos plannings, on bloque 5 minutes tout de suite : vous êtes plus dispo {rappel} ou le lendemain à midi ?`
         },
-
-        // --- PRODUCTION & LIVRAISON 3D ---
         {
           id: 'p1',
           category: 'production',
@@ -1078,15 +1064,6 @@ Comme ça je mets le dossier à jour de mon côté.`
         },
       ];
 
-      /* ============================================================
-         3. DEFAULT STATE & INITIALIZATION
-      ============================================================ */
-      function daysAgoISO(days) {
-        const d = new Date();
-        d.setDate(d.getDate() - days);
-        return d.toISOString().split('T')[0];
-      }
-
       const DEFAULT_VARS = {
         client: 'Julien',
         projet: 'lightbox LED garage',
@@ -1099,39 +1076,142 @@ Comme ça je mets le dossier à jour de mon côté.`
       };
 
       const DEFAULT_DATA = {
-        devis: [
+        scripts: JSON.parse(JSON.stringify(DEFAULT_SCRIPTS_RAW)),
+                devis: [
           {
-            id: 'demo-1',
-            client: 'Julien',
-            contact: '06 42 18 90 11',
-            projet: 'Lightbox LED garage 60cm',
-            montant: 380,
-            date: daysAgoISO(3),
+            id: 'q-20261130-1',
+            client: 'Fanny',
+            contact: 'leboncoin',
+            projet: 'Gorille 1m de haut + peinture couleur or',
+            montant: 950,
+            date: '2026-11-30',
+            relances: [],
             statut: 'en_attente',
-            note: 'Veut un rendu propre avec variateur LED'
+            note: 'explication que dispo a partir de mi-janvier, calendrier plein'
           },
           {
-            id: 'demo-2',
-            client: 'Camille',
-            contact: '06 55 12 34 90',
-            projet: 'Sculpture 1m20 événementiel',
-            montant: 1450,
-            date: daysAgoISO(6),
+            id: 'q-20261129-1',
+            client: 'Steve',
+            contact: 'leboncoin',
+            projet: 'Prestation de piece pour décoration entreprise',
+            montant: 40,
+            date: '2026-11-29',
+            relances: [],
             statut: 'en_attente',
-            note: 'Attend validation du budget par son client final'
+            note: 'professionnel qui veut test en janvier, décorateur en Alsace'
           },
           {
-            id: 'demo-3',
-            client: 'Thomas',
-            contact: '06 88 21 04 33',
-            projet: 'Lot de 50 porte-clés pro gravés',
-            montant: 290,
-            date: daysAgoISO(11),
+            id: 'q-20261129-2',
+            client: 'Lg',
+            contact: 'leboncoin',
+            projet: "Sucre d'orge 33cm",
+            montant: 40,
+            date: '2026-11-29',
+            relances: [],
             statut: 'en_attente',
-            note: 'Devis envoyé avec remise volume'
+            note: 'Pas de réponse'
+          },
+          {
+            id: 'q-20261128-1',
+            client: 'Simmo Construction',
+            contact: 'leboncoin',
+            projet: 'Gorille Statue 1 m de haut',
+            montant: 950,
+            date: '2026-11-28',
+            relances: [],
+            statut: 'en_attente',
+            note: 'message pro envoye e 28/11'
+          },
+          {
+            id: 'q-20261126-1',
+            client: 'Clem',
+            contact: 'Leboncoin',
+            projet: 'Statue Mickey style POP ART 50cm de haut avec peinture motif le plus conforme à vos photos + vernis',
+            montant: 477,
+            date: '2026-11-26',
+            relances: [],
+            statut: 'en_attente',
+            note: 'statue pop art, 50 cm de haut'
+          },
+          {
+            id: 'q-20261120-1',
+            client: 'Jonathan',
+            contact: 'Leboncoin',
+            projet: 'Gorille statue 1m de haut',
+            montant: 950,
+            date: '2026-11-20',
+            relances: [],
+            statut: 'en_attente',
+            note: 'Demande de la matière utilisé, lu mais sans réponse'
+          },
+          {
+            id: 'q-20261112-1',
+            client: 'Jordan',
+            contact: 'Leboncoin',
+            projet: 'Aile avant F1',
+            montant: 135,
+            date: '2026-11-12',
+            relances: ['2026-11-20'],
+            statut: 'en_attente',
+            note: 'Relance le 20 nov sans réponse'
+          },
+          {
+            id: 'q-20261119-1',
+            client: 'Sylvie Jov',
+            contact: 'Leboncoin',
+            projet: 'Gorille Statue 1m de haut',
+            montant: 950,
+            date: '2026-11-19',
+            relances: [],
+            statut: 'en_attente',
+            note: 'Offre envoyer mais pas de message'
+          },
+          {
+            id: 'q-20261119-2',
+            client: 'Roblin',
+            contact: 'Leboncoin',
+            projet: 'Gorille statue 1m de haut',
+            montant: 950,
+            date: '2026-11-19',
+            relances: [],
+            statut: 'en_attente',
+            note: 'Offre juste envoyé sans message'
+          },
+          {
+            id: 'q-20261115-1',
+            client: 'Soni',
+            contact: 'Leboncoin',
+            projet: 'Pièce cadre PETG noir',
+            montant: 10,
+            date: '2026-11-15',
+            relances: ['2026-11-18'],
+            statut: 'en_attente',
+            note: 'Relance le 18 nov, pas intéresser pour l’instant'
+          },
+          {
+            id: 'q-20261117-1',
+            client: 'A.T',
+            contact: 'Leboncoin',
+            projet: 'Gorille statue debout  2.5m de haut',
+            montant: 2350,
+            date: '2026-11-17',
+            relances: [],
+            statut: 'en_attente',
+            note: 'Pas de nouvelle depuis devis envoyé'
+          },
+          {
+            id: 'q-20261117-2',
+            client: 'EH',
+            contact: 'Leboncoin',
+            projet: 'Hulk 80 cm',
+            montant: 525,
+            date: '2026-11-17',
+            relances: [],
+            statut: 'en_attente',
+            note: 'Pas de réponse'
           }
         ],
-        customScripts: [],
+
         favorites: ['r1', 'r4', 'd2', 'o2'],
         checklist: {},
         goal: { text: '', date: '' },
@@ -1156,13 +1236,16 @@ Comme ça je mets le dossier à jour de mon côté.`
         searchQuery: '',
         quoteFilter: 'all',
         varsCollapsed: false,
-        syncStatus: 'local', // 'local' | 'syncing' | 'synced' | 'error'
+        syncStatus: 'local',
         syncError: '',
+        activeRelanceQuoteId: null,
       };
 
-      /* ============================================================
-         4. UTILITIES (ESCAPE, FORMAT, CLIPBOARD, TOAST, PHONE)
-      ============================================================ */
+      // Si ancien format détecté (sans tableau scripts unifié), on initialise
+      if (!state.data.scripts || !Array.isArray(state.data.scripts) || state.data.scripts.length === 0) {
+        state.data.scripts = JSON.parse(JSON.stringify(DEFAULT_SCRIPTS_RAW));
+      }
+
       function escapeHTML(str) {
         return String(str || '')
           .replace(/&/g, '&amp;')
@@ -1224,9 +1307,7 @@ Comme ça je mets le dossier à jour de mon côté.`
         }
       }
 
-      /* ============================================================
-         5. GITHUB GIST PRIVATE SYNC ENGINE
-      ============================================================ */
+      /* ==================== SYNC GITHUB GIST ==================== */
       let pushDebounceTimer = null;
 
       function updateSyncUI() {
@@ -1294,13 +1375,10 @@ Comme ça je mets le dossier à jour de mon côté.`
       async function findOrCreateGist(token, providedId = '') {
         let gistId = providedId.trim() || loadStr(STORAGE_KEYS.GIST_ID);
         if (gistId) {
-          // Verify it exists
           const g = await githubFetch(`/gists/${gistId}`, token);
           saveStr(STORAGE_KEYS.GIST_ID, g.id);
           return g;
         }
-
-        // Search existing gists for mv3d-hub-data.json
         const list = await githubFetch('/gists?per_page=100', token);
         const found = list.find(g => g.files && g.files[GIST_FILENAME]);
         if (found) {
@@ -1308,8 +1386,6 @@ Comme ça je mets le dossier à jour de mon côté.`
           saveStr(STORAGE_KEYS.GIST_ID, full.id);
           return full;
         }
-
-        // Create new PRIVATE Gist
         state.data.updatedAt = state.data.updatedAt || Date.now();
         const created = await githubFetch('/gists', token, {
           method: 'POST',
@@ -1329,14 +1405,10 @@ Comme ça je mets le dossier à jour de mon côté.`
 
       async function pushToGist(silent = false) {
         const token = loadStr(STORAGE_KEYS.GIST_TOKEN);
-        if (!token) {
-          if (!silent) showToast('Configure ton token GitHub dans ⚙️ Sync');
-          return;
-        }
+        if (!token) return;
         state.syncStatus = 'syncing';
         state.syncError = '';
         updateSyncUI();
-
         try {
           let gistId = loadStr(STORAGE_KEYS.GIST_ID);
           if (!gistId) {
@@ -1356,12 +1428,12 @@ Comme ça je mets le dossier à jour de mon côté.`
           saveStr(STORAGE_KEYS.LAST_SYNC, String(Date.now()));
           state.syncStatus = 'synced';
           updateSyncUI();
-          if (!silent) showToast('Données envoyées vers le Cloud ☁️');
+          if (!silent) showToast('Données synchronisées avec le Cloud ☁️');
         } catch (err) {
           state.syncStatus = 'error';
           state.syncError = err.message;
           updateSyncUI();
-          if (!silent) showToast('Erreur synchro : vérifie ton token');
+          if (!silent) showToast('Erreur synchro Gist');
         }
       }
 
@@ -1371,7 +1443,6 @@ Comme ça je mets le dossier à jour de mon côté.`
         state.syncStatus = 'syncing';
         state.syncError = '';
         updateSyncUI();
-
         try {
           const gist = await findOrCreateGist(token);
           const file = gist.files && gist.files[GIST_FILENAME];
@@ -1384,14 +1455,9 @@ Comme ça je mets le dossier à jour de mon côté.`
               state.data = Object.assign({}, DEFAULT_DATA, remote);
               saveJSON(STORAGE_KEYS.DATA, state.data);
               renderAllViews();
-              if (!silent) showToast('Données récupérées du Cloud ☁️');
+              if (!silent) showToast('Données chargées depuis le Gist ☁️');
             } else if (localUpdated > remoteUpdated) {
-              // Local is newer -> push it up
               await pushToGist(true);
-              if (!silent) showToast('Synchronisé (version locale envoyée) ✓');
-              return;
-            } else {
-              if (!silent) showToast('Déjà à jour ✓');
             }
           }
           saveStr(STORAGE_KEYS.LAST_SYNC, String(Date.now()));
@@ -1401,29 +1467,19 @@ Comme ça je mets le dossier à jour de mon côté.`
           state.syncStatus = 'error';
           state.syncError = err.message;
           updateSyncUI();
-          if (!silent) showToast('Erreur de récupération Cloud');
         }
       }
 
-      // Central save function: saves locally immediately + debounced 1.5s push to Gist
       function persistData() {
         state.data.updatedAt = Date.now();
         saveJSON(STORAGE_KEYS.DATA, state.data);
-
         const token = loadStr(STORAGE_KEYS.GIST_TOKEN);
         if (!token) return;
-
-        state.syncStatus = 'syncing';
-        updateSyncUI();
         clearTimeout(pushDebounceTimer);
-        pushDebounceTimer = setTimeout(() => {
-          pushToGist(true);
-        }, 1500);
+        pushDebounceTimer = setTimeout(() => pushToGist(true), 1500);
       }
 
-      /* ============================================================
-         6. SYNC MODAL EVENTS
-      ============================================================ */
+      // Modale Sync Events
       const modalSync = document.getElementById('modal-sync');
       const openSyncModal = () => {
         document.getElementById('sync-token-input').value = loadStr(STORAGE_KEYS.GIST_TOKEN);
@@ -1432,65 +1488,47 @@ Comme ça je mets le dossier à jour de mon côté.`
         modalSync.classList.remove('hidden');
       };
       const closeSyncModal = () => modalSync.classList.add('hidden');
-
       document.getElementById('btn-open-sync').addEventListener('click', openSyncModal);
       document.getElementById('btn-close-sync').addEventListener('click', closeSyncModal);
-      modalSync.addEventListener('click', e => {
-        if (e.target === modalSync) closeSyncModal();
-      });
+      modalSync.addEventListener('click', e => { if (e.target === modalSync) closeSyncModal(); });
 
       document.getElementById('btn-toggle-token-vis').addEventListener('click', () => {
         const inp = document.getElementById('sync-token-input');
         const btn = document.getElementById('btn-toggle-token-vis');
-        if (inp.type === 'password') {
-          inp.type = 'text';
-          btn.textContent = 'Masquer';
-        } else {
-          inp.type = 'password';
-          btn.textContent = 'Voir';
-        }
+        if (inp.type === 'password') { inp.type = 'text'; btn.textContent = 'Masquer'; }
+        else { inp.type = 'password'; btn.textContent = 'Voir'; }
       });
 
       document.getElementById('btn-copy-gist-id').addEventListener('click', () => {
         const id = loadStr(STORAGE_KEYS.GIST_ID);
-        if (id) {
-          copyToClipboard(id);
-          showToast('ID du Gist copié !');
-        }
+        if (id) { copyToClipboard(id); showToast('ID copié !'); }
       });
 
       document.getElementById('btn-sync-connect').addEventListener('click', async () => {
         const token = document.getElementById('sync-token-input').value.trim();
         const gistId = document.getElementById('sync-gist-input').value.trim();
         if (!token) {
-          state.syncError = 'Entre ton Personal Access Token GitHub (avec permission gist).';
+          state.syncError = 'Token requis.';
           updateSyncUI();
           return;
         }
         saveStr(STORAGE_KEYS.GIST_TOKEN, token);
         saveStr(STORAGE_KEYS.GIST_ID, gistId);
         await pullFromGist(false, false);
-        document.getElementById('sync-gist-input').value = loadStr(STORAGE_KEYS.GIST_ID);
       });
 
       document.getElementById('btn-sync-push').addEventListener('click', async () => {
         const token = document.getElementById('sync-token-input').value.trim();
         if (token) saveStr(STORAGE_KEYS.GIST_TOKEN, token);
-        const gistId = document.getElementById('sync-gist-input').value.trim();
-        if (gistId) saveStr(STORAGE_KEYS.GIST_ID, gistId);
         state.data.updatedAt = Date.now();
         saveJSON(STORAGE_KEYS.DATA, state.data);
         await pushToGist(false);
-        document.getElementById('sync-gist-input').value = loadStr(STORAGE_KEYS.GIST_ID);
       });
 
       document.getElementById('btn-sync-pull').addEventListener('click', async () => {
         const token = document.getElementById('sync-token-input').value.trim();
         if (token) saveStr(STORAGE_KEYS.GIST_TOKEN, token);
-        const gistId = document.getElementById('sync-gist-input').value.trim();
-        if (gistId) saveStr(STORAGE_KEYS.GIST_ID, gistId);
         await pullFromGist(true, false);
-        document.getElementById('sync-gist-input').value = loadStr(STORAGE_KEYS.GIST_ID);
       });
 
       document.getElementById('btn-sync-disconnect').addEventListener('click', () => {
@@ -1500,14 +1538,11 @@ Comme ça je mets le dossier à jour de mon côté.`
         document.getElementById('sync-token-input').value = '';
         document.getElementById('sync-gist-input').value = '';
         state.syncStatus = 'local';
-        state.syncError = '';
         updateSyncUI();
-        showToast('Déconnecté — mode local actif');
+        showToast('Déconnecté');
       });
 
-      /* ============================================================
-         7. NAVIGATION TABS
-      ============================================================ */
+      /* ==================== NAVIGATION TABS ==================== */
       function switchTab(tabId) {
         state.activeTab = tabId;
         document.querySelectorAll('.view-section').forEach(sec => {
@@ -1520,7 +1555,6 @@ Comme ça je mets le dossier à jour de mon côté.`
           btn.classList.toggle('text-white', active);
           btn.classList.toggle('shadow-sm', active);
           btn.classList.toggle('text-slate-400', !active);
-          btn.classList.toggle('hover:text-white', !active);
         });
 
         document.querySelectorAll('.nav-tab-mobile').forEach(btn => {
@@ -1529,7 +1563,6 @@ Comme ça je mets le dossier à jour de mon côté.`
           btn.classList.toggle('bg-brand-500/10', active);
           btn.classList.toggle('text-slate-400', !active);
         });
-
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
@@ -1537,9 +1570,7 @@ Comme ça je mets le dossier à jour de mon côté.`
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
 
-      /* ============================================================
-         8. VUE 1 : MESSAGES ENGINE
-      ============================================================ */
+      /* ==================== MESSAGES & ÉDITION TOTALE ==================== */
       function getResolvedValues() {
         const v = state.vars;
         return {
@@ -1566,10 +1597,6 @@ Comme ça je mets le dossier à jour de mon côté.`
             return `<span class="var-token">${escapeHTML(vals[key])}</span>`;
           })
           .replace(/\n/g, '<br>');
-      }
-
-      function getAllMessages() {
-        return [...(state.data.customScripts || []), ...DEFAULT_MESSAGES];
       }
 
       function syncVarsInputs() {
@@ -1605,7 +1632,7 @@ Comme ça je mets le dossier à jour de mon côté.`
       function renderMessages() {
         const grid = document.getElementById('messages-grid');
         const query = state.searchQuery.trim().toLowerCase();
-        const all = getAllMessages();
+        const all = state.data.scripts || [];
         const favs = state.data.favorites || [];
 
         let filtered = all.filter(msg => {
@@ -1617,7 +1644,7 @@ Comme ça je mets le dossier à jour de mon côté.`
           if (!query) return true;
           const haystack = [
             msg.title,
-            msg.when,
+            msg.when || '',
             msg.keywords || '',
             msg.tag || '',
             msg.body,
@@ -1632,35 +1659,21 @@ Comme ça je mets le dossier à jour de mon côté.`
           return fb - fa;
         });
 
-        document.getElementById('msg-count-label').textContent =
-          `${filtered.length} script${filtered.length > 1 ? 's' : ''} prêt${filtered.length > 1 ? 's' : ''} à copier`;
+        document.getElementById('msg-count-label').textContent = `${filtered.length} script${filtered.length > 1 ? 's' : ''} disponible${filtered.length > 1 ? 's' : ''}`;
 
         if (filtered.length === 0) {
           grid.innerHTML = `
             <div class="col-span-full bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center space-y-2">
               <p class="font-display font-bold text-white">Aucun script trouvé</p>
-              <p class="text-sm text-slate-400">Essaie un autre mot-clé (ex: acompte, J+5, trop cher, STL) ou réinitialise les filtres.</p>
-              <button id="btn-reset-empty-search" class="mt-2 px-4 py-2 rounded-xl bg-brand-500/15 text-brand-300 border border-brand-500/30 text-xs font-bold hover:bg-brand-500/25">Voir tous les scripts</button>
+              <p class="text-sm text-slate-400">Essaie un autre terme ou réinitialise le filtre.</p>
             </div>
           `;
-          const resetBtn = document.getElementById('btn-reset-empty-search');
-          if (resetBtn) {
-            resetBtn.addEventListener('click', () => {
-              state.searchQuery = '';
-              state.activeCategory = 'all';
-              document.getElementById('msg-search').value = '';
-              document.getElementById('btn-clear-search').classList.add('hidden');
-              renderCategoryPills();
-              renderMessages();
-            });
-          }
           return;
         }
 
         grid.innerHTML = filtered.map(msg => {
           const catObj = CATEGORIES.find(c => c.id === msg.category) || CATEGORIES[0];
           const isFav = favs.includes(msg.id);
-          const isCustom = Boolean(msg.custom);
 
           return `
             <article class="bg-slate-900 border ${isFav ? 'border-brand-500/50 ring-1 ring-brand-500/15' : 'border-slate-800'} rounded-2xl p-4 sm:p-5 hover:border-slate-700 transition flex flex-col justify-between gap-4">
@@ -1669,14 +1682,14 @@ Comme ça je mets le dossier à jour de mon côté.`
                   <div class="flex flex-wrap items-center gap-1.5">
                     <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${catObj.badgeClass}">${catObj.label}</span>
                     ${msg.tag ? `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-brand-500 text-slate-950">${escapeHTML(msg.tag)}</span>` : ''}
-                    ${isCustom ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30">Perso</span>` : ''}
                   </div>
                   <div class="flex items-center gap-1 shrink-0">
-                    ${isCustom ? `
-                      <button data-del-msg="${msg.id}" class="btn-del-custom-msg p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition" title="Supprimer">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
-                      </button>
-                    ` : ''}
+                    <button data-edit-msg="${msg.id}" class="btn-edit-any-msg p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition" title="Modifier ce script">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                    </button>
+                    <button data-del-msg="${msg.id}" class="btn-del-any-msg p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition" title="Supprimer">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                    </button>
                     <button data-fav-msg="${msg.id}" class="btn-fav-msg p-1.5 rounded-lg transition ${isFav ? 'text-amber-400 bg-amber-500/15' : 'text-slate-600 hover:text-amber-400 hover:bg-slate-800'}" title="${isFav ? 'Retirer des favoris' : 'Épingler en favori'}">
                       <svg class="w-4 h-4" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                     </button>
@@ -1714,15 +1727,13 @@ Comme ça je mets le dossier à jour de mon côté.`
             copyToClipboard(renderMessagePlainText(msg.body));
             const span = btn.querySelector('span');
             const orig = span.textContent;
-            btn.classList.remove('bg-slate-800', 'hover:bg-slate-700');
             btn.classList.add('bg-emerald-600', 'border-emerald-500');
             span.textContent = 'Copié ✓';
             showToast('Message copié dans le presse-papiers !');
             setTimeout(() => {
-              btn.classList.add('bg-slate-800', 'hover:bg-slate-700');
               btn.classList.remove('bg-emerald-600', 'border-emerald-500');
               span.textContent = orig;
-            }, 1300);
+            }, 1200);
           });
         });
 
@@ -1748,24 +1759,108 @@ Comme ça je mets le dossier à jour de mon côté.`
               showToast('Retiré des favoris');
             } else {
               state.data.favorites.push(id);
-              showToast('Épinglé en favori ★');
+              showToast('Ajouté aux favoris ★');
             }
             persistData();
             renderMessages();
           });
         });
 
-        grid.querySelectorAll('.btn-del-custom-msg').forEach(btn => {
+        grid.querySelectorAll('.btn-edit-any-msg').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const msg = (state.data.scripts || []).find(m => m.id === btn.dataset.editMsg);
+            if (msg) openMsgModal(msg);
+          });
+        });
+
+        grid.querySelectorAll('.btn-del-any-msg').forEach(btn => {
           btn.addEventListener('click', () => {
             const id = btn.dataset.delMsg;
-            state.data.customScripts = (state.data.customScripts || []).filter(m => m.id !== id);
-            state.data.favorites = (state.data.favorites || []).filter(f => f !== id);
-            persistData();
-            showToast('Script personnalisé supprimé');
-            renderMessages();
+            if (confirm("Supprimer définitivement ce script ?")) {
+              state.data.scripts = (state.data.scripts || []).filter(m => m.id !== id);
+              state.data.favorites = (state.data.favorites || []).filter(f => f !== id);
+              persistData();
+              renderMessages();
+              showToast('Script supprimé');
+            }
           });
         });
       }
+
+      // Modale création/édition de scripts
+      const modalMsg = document.getElementById('modal-msg');
+      const formMsg = document.getElementById('form-msg');
+      function openMsgModal(msgToEdit = null) {
+        modalMsg.classList.remove('hidden');
+        if (msgToEdit) {
+          document.getElementById('modal-msg-title').textContent = 'Modifier le script';
+          document.getElementById('edit-msg-id').value = msgToEdit.id;
+          document.getElementById('input-msg-title').value = msgToEdit.title || '';
+          document.getElementById('input-msg-cat').value = msgToEdit.category || 'qualification';
+          document.getElementById('input-msg-when').value = msgToEdit.when || '';
+          document.getElementById('input-msg-tag').value = msgToEdit.tag || '';
+          document.getElementById('input-msg-body').value = msgToEdit.body || '';
+        } else {
+          document.getElementById('modal-msg-title').textContent = 'Créer un nouveau script';
+          formMsg.reset();
+          document.getElementById('edit-msg-id').value = '';
+        }
+        document.getElementById('input-msg-title').focus();
+      }
+
+      document.getElementById('btn-open-add-msg').addEventListener('click', () => openMsgModal(null));
+      const closeMsgModal = () => modalMsg.classList.add('hidden');
+      document.getElementById('btn-close-modal-msg').addEventListener('click', closeMsgModal);
+      document.getElementById('btn-cancel-modal-msg').addEventListener('click', closeMsgModal);
+      modalMsg.addEventListener('click', e => { if (e.target === modalMsg) closeMsgModal(); });
+
+      formMsg.addEventListener('submit', e => {
+        e.preventDefault();
+        const id = document.getElementById('edit-msg-id').value;
+        const payload = {
+          id: id || ('script-' + Date.now()),
+          title: document.getElementById('input-msg-title').value.trim(),
+          category: document.getElementById('input-msg-cat').value,
+          when: document.getElementById('input-msg-when').value.trim(),
+          tag: document.getElementById('input-msg-tag').value.trim(),
+          body: document.getElementById('input-msg-body').value.trim(),
+          keywords: document.getElementById('input-msg-title').value.trim(),
+        };
+
+        if (!state.data.scripts) state.data.scripts = [];
+        if (id) {
+          const idx = state.data.scripts.findIndex(m => m.id === id);
+          if (idx !== -1) state.data.scripts[idx] = payload;
+          showToast('Script mis à jour !');
+        } else {
+          state.data.scripts.unshift(payload);
+          showToast('Nouveau script ajouté !');
+        }
+        persistData();
+        closeMsgModal();
+        renderMessages();
+      });
+
+      document.querySelectorAll('.insert-var-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ta = document.getElementById('input-msg-body');
+          const token = btn.dataset.insert;
+          const start = ta.selectionStart || ta.value.length;
+          const end = ta.selectionEnd || ta.value.length;
+          ta.value = ta.value.slice(0, start) + token + ta.value.slice(end);
+          ta.focus();
+          ta.selectionStart = ta.selectionEnd = start + token.length;
+        });
+      });
+
+      document.getElementById('btn-reset-all-scripts').addEventListener('click', () => {
+        if (confirm("Réinitialiser tous les scripts avec la liste par défaut MV3D ? Les scripts modifiés seront restaurés.")) {
+          state.data.scripts = JSON.parse(JSON.stringify(DEFAULT_SCRIPTS_RAW));
+          persistData();
+          renderMessages();
+          showToast('Scripts restaurés par défaut !');
+        }
+      });
 
       ['client', 'projet', 'montant', 'acompte', 'rappel', 'phone', 'moi', 'entreprise'].forEach(key => {
         const el = document.getElementById('var-' + key);
@@ -1774,12 +1869,9 @@ Comme ça je mets le dossier à jour de mon côté.`
           if (key === 'montant') {
             const m = parseFloat(el.value);
             if (!isNaN(m) && m > 0) {
-              const autoAcompte = Math.round(m * 0.4);
-              state.vars.acompte = String(autoAcompte);
-              document.getElementById('var-acompte').value = autoAcompte;
-            } else {
-              state.vars.acompte = '';
-              document.getElementById('var-acompte').value = '';
+              const auto = Math.round(m * 0.4);
+              state.vars.acompte = String(auto);
+              document.getElementById('var-acompte').value = auto;
             }
           }
           saveJSON(STORAGE_KEYS.VARS, state.vars);
@@ -1792,7 +1884,7 @@ Comme ça je mets le dossier à jour de mon côté.`
         saveJSON(STORAGE_KEYS.VARS, state.vars);
         syncVarsInputs();
         renderMessages();
-        showToast('Champs réinitialisés');
+        showToast('Variables réinitialisées');
       });
 
       document.getElementById('toggle-vars-btn').addEventListener('click', () => {
@@ -1812,12 +1904,12 @@ Comme ça je mets le dossier à jour de mon côté.`
         state.searchQuery = '';
         searchInput.value = '';
         clearSearchBtn.classList.add('hidden');
-        document.getElementById('relance-context-banner').classList.add('hidden');
         renderMessages();
       });
 
       document.getElementById('btn-clear-relance-banner').addEventListener('click', () => {
         document.getElementById('relance-context-banner').classList.add('hidden');
+        state.activeRelanceQuoteId = null;
         state.searchQuery = '';
         state.activeCategory = 'all';
         searchInput.value = '';
@@ -1826,108 +1918,114 @@ Comme ça je mets le dossier à jour de mon côté.`
         renderMessages();
       });
 
-      // Custom message modal
-      const modalAddMsg = document.getElementById('modal-add-msg');
-      const closeModalMsg = () => modalAddMsg.classList.add('hidden');
-      document.getElementById('btn-open-add-msg').addEventListener('click', () => {
-        modalAddMsg.classList.remove('hidden');
-        document.getElementById('custom-msg-title').focus();
-      });
-      document.getElementById('btn-close-modal-msg').addEventListener('click', closeModalMsg);
-      document.getElementById('btn-cancel-modal-msg').addEventListener('click', closeModalMsg);
-      modalAddMsg.addEventListener('click', e => {
-        if (e.target === modalAddMsg) closeModalMsg();
+      document.getElementById('btn-confirm-relanced-banner').addEventListener('click', () => {
+        if (!state.activeRelanceQuoteId) return;
+        markQuoteRelanced(state.activeRelanceQuoteId);
+        document.getElementById('relance-context-banner').classList.add('hidden');
+        state.activeRelanceQuoteId = null;
       });
 
-      document.querySelectorAll('.insert-var-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const ta = document.getElementById('custom-msg-body');
-          const token = btn.dataset.insert;
-          const start = ta.selectionStart || ta.value.length;
-          const end = ta.selectionEnd || ta.value.length;
-          ta.value = ta.value.slice(0, start) + token + ta.value.slice(end);
-          ta.focus();
-          ta.selectionStart = ta.selectionEnd = start + token.length;
-        });
-      });
-
-      document.getElementById('form-add-msg').addEventListener('submit', e => {
-        e.preventDefault();
-        const title = document.getElementById('custom-msg-title').value.trim();
-        const category = document.getElementById('custom-msg-cat').value;
-        const when = document.getElementById('custom-msg-when').value.trim();
-        const body = document.getElementById('custom-msg-body').value.trim();
-        if (!title || !body) return;
-
-        if (!state.data.customScripts) state.data.customScripts = [];
-        state.data.customScripts.unshift({
-          id: 'custom-' + Date.now(),
-          category,
-          title,
-          when,
-          body,
-          keywords: title + ' perso',
-          custom: true,
-        });
-        persistData();
-        e.target.reset();
-        closeModalMsg();
-        switchTab('messages');
-        state.activeCategory = 'all';
-        renderCategoryPills();
-        renderMessages();
-        showToast('Script personnalisé ajouté !');
-      });
-
-      /* ============================================================
-         9. VUE 2 : SUIVI DES DEVIS (MINI-CRM)
-      ============================================================ */
-      function getDaysSince(dateStr) {
-        if (!dateStr) return 0;
-        const sent = new Date(dateStr + 'T00:00:00');
-        const now = new Date();
-        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        return Math.max(0, Math.floor((today - sent) / (1000 * 60 * 60 * 24)));
-      }
-
-      function getQuoteAction(quote) {
+      /* ==================== MOTEUR DE CALCUL DES RELANCES (MINI-CRM) ==================== */
+      /**
+       * Calcule la date de prochaine relance et l'urgence :
+       * - Si 0 relance faite : relance 1 prévue à DateEnvoi + 2 jours (J+2)
+       * - Si 1 relance faite : relance 2 prévue à DernièreRelance + 3 jours (J+5)
+       * - Si 2 relances faites : relance 3 prévue à DernièreRelance + 5 jours (J+10)
+       * - Si 3 relances faites : relance 4 prévue à DernièreRelance + 10 jours (J+20 / Clôture)
+       * - Si 4+ relances faites : Dossier à clore
+       */
+      function calculateNextFollowUp(quote) {
         if (quote.statut === 'signe') {
-          return { label: 'Signé ✓', badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30', urgent: false, stage: null };
+          return { label: 'Signé ✓', nextDate: '', daysLeft: 0, urgent: false, stage: null, badgeCls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' };
         }
         if (quote.statut === 'perdu') {
-          return { label: 'Perdu', badge: 'bg-slate-800 text-slate-400 border-slate-700', urgent: false, stage: null };
+          return { label: 'Perdu', nextDate: '', daysLeft: 0, urgent: false, stage: null, badgeCls: 'bg-slate-800 text-slate-400 border-slate-700' };
         }
-        const days = getDaysSince(quote.date);
-        if (days >= 20) return { label: 'Fermer J+20', badge: 'bg-rose-500/15 text-rose-300 border-rose-500/30', urgent: true, stage: 'J+20' };
-        if (days >= 10) return { label: 'Relance J+10', badge: 'bg-brand-500/20 text-brand-300 border-brand-500/40', urgent: true, stage: 'J+10' };
-        if (days >= 5) return { label: 'Relance J+5', badge: 'bg-amber-500/15 text-amber-300 border-amber-500/30', urgent: true, stage: 'J+5' };
-        if (days >= 2) return { label: 'Relance J+2', badge: 'bg-sky-500/15 text-sky-300 border-sky-500/30', urgent: true, stage: 'J+2' };
-        return { label: 'À jour (< J+2)', badge: 'bg-slate-800 text-slate-300 border-slate-700', urgent: false, stage: 'J+2' };
+
+        const relances = (quote.relances || []).slice().sort();
+        const nbRelances = relances.length;
+        let targetDate = '';
+        let stageName = '';
+
+        if (nbRelances === 0) {
+          targetDate = addDaysToISO(quote.date, 2);
+          stageName = 'J+2';
+        } else if (nbRelances === 1) {
+          targetDate = addDaysToISO(relances[0], 3);
+          stageName = 'J+5';
+        } else if (nbRelances === 2) {
+          targetDate = addDaysToISO(relances[1], 5);
+          stageName = 'J+10';
+        } else {
+          targetDate = addDaysToISO(relances[relances.length - 1], 10);
+          stageName = 'J+20';
+        }
+
+        const diffDays = getDaysDifference(targetDate); // si négatif -> en retard
+        let label = '';
+        let urgent = false;
+        let badgeCls = '';
+
+        if (diffDays < 0) {
+          label = `En retard de ${Math.abs(diffDays)} j (${stageName})`;
+          urgent = true;
+          badgeCls = 'bg-rose-500/20 text-rose-300 border-rose-500/40 animate-pulse';
+        } else if (diffDays === 0) {
+          label = `À relancer AUJOURD'HUI (${stageName})`;
+          urgent = true;
+          badgeCls = 'bg-brand-500 text-slate-950 font-bold border-brand-400';
+        } else if (diffDays === 1) {
+          label = `Demain (${stageName})`;
+          badgeCls = 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+        } else {
+          label = `Dans ${diffDays} j (${stageName})`;
+          badgeCls = 'bg-slate-800 text-slate-300 border-slate-700';
+        }
+
+        return {
+          label,
+          nextDate: targetDate,
+          daysLeft: diffDays,
+          urgent,
+          stage: stageName,
+          badgeCls,
+          nbRelances,
+        };
       }
 
-      function triggerFollowUpFromQuote(quote) {
-        const action = getQuoteAction(quote);
+      function markQuoteRelanced(quoteId, dateISO = null) {
+        const quote = (state.data.devis || []).find(q => q.id === quoteId);
+        if (!quote) return;
+        if (!quote.relances) quote.relances = [];
+        const d = dateISO || daysAgoISO(0);
+        quote.relances.push(d);
+        persistData();
+        renderQuotes();
+        showToast(`Relance du ${d} enregistrée pour ${quote.client} !`);
+      }
+
+      function triggerFollowUp(quote) {
+        state.activeRelanceQuoteId = quote.id;
+        const info = calculateNextFollowUp(quote);
         const firstName = (quote.client || '').trim().split(' ')[0] || quote.client;
-        const montant = String(quote.montant || '');
-        const acompte = quote.montant ? String(Math.round(quote.montant * 0.4)) : '';
 
         state.vars.client = firstName;
         state.vars.projet = quote.projet || '';
-        state.vars.montant = montant;
-        state.vars.acompte = acompte;
+        state.vars.montant = String(quote.montant || '');
+        state.vars.acompte = quote.montant ? String(Math.round(quote.montant * 0.4)) : '';
         state.vars.phone = quote.contact || '';
         saveJSON(STORAGE_KEYS.VARS, state.vars);
         syncVarsInputs();
 
-        const stageQuery = action.stage || 'J+2';
+        const stageQuery = info.stage || 'J+2';
         state.activeCategory = 'relances';
         state.searchQuery = stageQuery;
         document.getElementById('msg-search').value = stageQuery;
         document.getElementById('btn-clear-search').classList.remove('hidden');
 
         const banner = document.getElementById('relance-context-banner');
-        document.getElementById('relance-banner-title').textContent = `Relance ${stageQuery} prête pour ${quote.client}`;
-        document.getElementById('relance-banner-sub').textContent = `Projet : ${quote.projet} (${formatEUR(quote.montant)}) — Copie ou ouvre WhatsApp en 1 clic.`;
+        document.getElementById('relance-banner-title').textContent = `Script ${stageQuery} pour ${quote.client}`;
+        document.getElementById('relance-banner-sub').textContent = `Projet : ${quote.projet} (${formatEUR(quote.montant)}) — Clique sur le bouton orange une fois envoyé.`;
         banner.classList.remove('hidden');
 
         renderCategoryPills();
@@ -1943,21 +2041,21 @@ Comme ça je mets le dossier à jour de mon côté.`
 
         const pendingSum = pending.reduce((s, q) => s + (Number(q.montant) || 0), 0);
         const signedSum = signed.reduce((s, q) => s + (Number(q.montant) || 0), 0);
-        const toFollowUpCount = pending.filter(q => getQuoteAction(q).urgent).length;
+        const toFollowUpToday = pending.filter(q => calculateNextFollowUp(q).urgent).length;
         const closedCount = signed.length + lost.length;
         const winRate = closedCount > 0 ? Math.round((signed.length / closedCount) * 100) : 0;
 
         document.getElementById('kpi-pending-amount').textContent = formatEUR(pendingSum);
         document.getElementById('kpi-pending-count').textContent = `${pending.length} devis ouvert${pending.length > 1 ? 's' : ''}`;
-        document.getElementById('kpi-to-followup').textContent = toFollowUpCount;
+        document.getElementById('kpi-to-followup').textContent = toFollowUpToday;
         document.getElementById('kpi-signed-amount').textContent = formatEUR(signedSum);
         document.getElementById('kpi-signed-count').textContent = `${signed.length} devis signé${signed.length > 1 ? 's' : ''}`;
         document.getElementById('kpi-win-rate').textContent = `${winRate} %`;
 
         ['badge-relances-desktop', 'badge-relances-mobile'].forEach(id => {
           const el = document.getElementById(id);
-          if (toFollowUpCount > 0) {
-            el.textContent = toFollowUpCount;
+          if (toFollowUpToday > 0) {
+            el.textContent = toFollowUpToday;
             el.classList.remove('hidden');
           } else {
             el.classList.add('hidden');
@@ -1974,11 +2072,17 @@ Comme ça je mets le dossier à jour de mon côté.`
         });
 
         const list = quotes
-          .filter(q => state.quoteFilter === 'all' || q.statut === state.quoteFilter)
+          .filter(q => {
+            if (state.quoteFilter === 'all') return true;
+            if (state.quoteFilter === 'urgent') return q.statut === 'en_attente' && calculateNextFollowUp(q).urgent;
+            return q.statut === state.quoteFilter;
+          })
           .sort((a, b) => {
             if (a.statut === 'en_attente' && b.statut !== 'en_attente') return -1;
             if (a.statut !== 'en_attente' && b.statut === 'en_attente') return 1;
-            return getDaysSince(b.date) - getDaysSince(a.date);
+            const diffA = calculateNextFollowUp(a).daysLeft;
+            const diffB = calculateNextFollowUp(b).daysLeft;
+            return diffA - diffB;
           });
 
         const container = document.getElementById('quotes-container');
@@ -1986,27 +2090,32 @@ Comme ça je mets le dossier à jour de mon côté.`
           container.innerHTML = `
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center">
               <p class="font-display font-bold text-white">Aucun devis dans cette vue</p>
-              <p class="text-sm text-slate-400 mt-1">Clique sur « Nouveau devis » pour ajouter tes 10 derniers devis sans réponse.</p>
+              <p class="text-sm text-slate-400 mt-1">Tous tes devis sont à jour ou aucun devis n'a été ajouté.</p>
             </div>
           `;
           return;
         }
 
         container.innerHTML = list.map(q => {
-          const days = getDaysSince(q.date);
-          const action = getQuoteAction(q);
+          const follow = calculateNextFollowUp(q);
+          const relances = q.relances || [];
+
           return `
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 hover:border-slate-700 transition flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-              <div class="flex-1 min-w-0 space-y-1.5">
+            <div class="bg-slate-900 border ${follow.urgent && q.statut === 'en_attente' ? 'border-brand-500/60 ring-1 ring-brand-500/20' : 'border-slate-800'} rounded-2xl p-4 sm:p-5 hover:border-slate-700 transition flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div class="flex-1 min-w-0 space-y-2">
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="font-display font-bold text-base text-white">${escapeHTML(q.client)}</span>
-                  <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${action.badge}">${action.label}</span>
-                  <span class="text-xs font-semibold text-slate-400 bg-slate-800 px-2 py-0.5 rounded-md">${days === 0 ? "Aujourd'hui" : 'J+' + days}</span>
+                  <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${follow.badgeCls}">${follow.label}</span>
+                  ${follow.nextDate ? `<span class="text-[11px] font-semibold text-slate-400 bg-slate-950 px-2 py-0.5 rounded">Prochaine : ${follow.nextDate}</span>` : ''}
                 </div>
+
                 <p class="text-sm font-medium text-slate-200">${escapeHTML(q.projet)}</p>
+
+                <!-- Infos & Historique des relances -->
                 <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-400">
                   ${q.contact ? `<span>📞 ${escapeHTML(q.contact)}</span>` : ''}
                   <span>📅 Envoyé le ${escapeHTML(q.date)}</span>
+                  <span>🔄 ${relances.length} relance${relances.length > 1 ? 's' : ''} : ${relances.length > 0 ? relances.join(', ') : 'Aucune'}</span>
                   ${q.note ? `<span class="text-slate-300 italic">« ${escapeHTML(q.note)} »</span>` : ''}
                 </div>
               </div>
@@ -2021,16 +2130,19 @@ Comme ça je mets le dossier à jour de mon côté.`
                   </select>
                 </div>
 
-                <div class="flex items-center gap-1.5">
+                <div class="flex items-center gap-1.5 flex-wrap">
                   ${q.statut === 'en_attente' ? `
-                    <button data-relance-id="${q.id}" class="btn-relance-quote px-3.5 py-2 rounded-xl bg-brand-500 hover:bg-brand-400 text-slate-950 text-xs sm:text-sm font-bold transition shadow-sm flex items-center gap-1.5">
+                    <button data-relance-now="${q.id}" class="btn-relance-now px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-brand-300 border border-brand-500/30 text-xs font-semibold transition" title="Enregistrer qu'une relance a été faite aujourd'hui">
+                      + Relancé ajd
+                    </button>
+                    <button data-relance-script="${q.id}" class="btn-relance-script px-3.5 py-2 rounded-xl bg-brand-500 hover:bg-brand-400 text-slate-950 text-xs sm:text-sm font-bold transition shadow-sm flex items-center gap-1">
                       Relancer →
                     </button>
                   ` : ''}
-                  <button data-edit-id="${q.id}" class="btn-edit-quote p-2 rounded-xl border border-slate-700 text-slate-400 hover:text-white hover:bg-slate-800 transition" title="Modifier">
+                  <button data-edit-quote="${q.id}" class="p-2 rounded-xl border border-slate-700 text-slate-400 hover:text-white hover:bg-slate-800 transition" title="Modifier">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
                   </button>
-                  <button data-del-id="${q.id}" class="btn-del-quote p-2 rounded-xl border border-slate-700 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition" title="Supprimer">
+                  <button data-del-quote="${q.id}" class="p-2 rounded-xl border border-slate-700 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition" title="Supprimer">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
                   </button>
                 </div>
@@ -2039,10 +2151,16 @@ Comme ça je mets le dossier à jour de mon côté.`
           `;
         }).join('');
 
-        container.querySelectorAll('.btn-relance-quote').forEach(btn => {
+        container.querySelectorAll('.btn-relance-script').forEach(btn => {
           btn.addEventListener('click', () => {
-            const q = state.data.devis.find(item => item.id === btn.dataset.relanceId);
-            if (q) triggerFollowUpFromQuote(q);
+            const q = state.data.devis.find(item => item.id === btn.dataset.relanceScript);
+            if (q) triggerFollowUp(q);
+          });
+        });
+
+        container.querySelectorAll('.btn-relance-now').forEach(btn => {
+          btn.addEventListener('click', () => {
+            markQuoteRelanced(btn.dataset.relanceNow);
           });
         });
 
@@ -2053,20 +2171,20 @@ Comme ça je mets le dossier à jour de mon côté.`
             q.statut = sel.value;
             persistData();
             renderQuotes();
-            showToast(`Statut : ${q.statut === 'signe' ? 'Signé 🎉' : q.statut === 'perdu' ? 'Perdu' : 'En attente'}`);
+            showToast(`Statut mis à jour`);
           });
         });
 
-        container.querySelectorAll('.btn-edit-quote').forEach(btn => {
+        container.querySelectorAll('[data-edit-quote]').forEach(btn => {
           btn.addEventListener('click', () => {
-            const q = state.data.devis.find(item => item.id === btn.dataset.editId);
+            const q = state.data.devis.find(item => item.id === btn.dataset.editQuote);
             if (q) openQuoteForm(q);
           });
         });
 
-        container.querySelectorAll('.btn-del-quote').forEach(btn => {
+        container.querySelectorAll('[data-del-quote]').forEach(btn => {
           btn.addEventListener('click', () => {
-            state.data.devis = state.data.devis.filter(item => item.id !== btn.dataset.delId);
+            state.data.devis = state.data.devis.filter(item => item.id !== btn.dataset.delQuote);
             persistData();
             renderQuotes();
             showToast('Devis supprimé');
@@ -2086,12 +2204,14 @@ Comme ça je mets le dossier à jour de mon côté.`
           document.getElementById('q-montant').value = quoteToEdit.montant || '';
           document.getElementById('q-date').value = quoteToEdit.date || daysAgoISO(0);
           document.getElementById('q-statut').value = quoteToEdit.statut || 'en_attente';
+          document.getElementById('q-relances').value = (quoteToEdit.relances || []).join(', ');
           document.getElementById('q-note').value = quoteToEdit.note || '';
         } else {
-          document.getElementById('quote-form-title').textContent = 'Ajouter un devis à suivre';
+          document.getElementById('quote-form-title').textContent = 'Ajouter un devis';
           quoteForm.reset();
           document.getElementById('q-id').value = '';
           document.getElementById('q-date').value = daysAgoISO(0);
+          document.getElementById('q-relances').value = '';
         }
         document.getElementById('q-client').focus();
       }
@@ -2108,6 +2228,12 @@ Comme ça je mets le dossier à jour de mon côté.`
       quoteForm.addEventListener('submit', e => {
         e.preventDefault();
         const id = document.getElementById('q-id').value;
+        const relancesRaw = document.getElementById('q-relances').value;
+        const relances = relancesRaw
+          .split(',')
+          .map(s => s.trim())
+          .filter(s => /^\d{4}-\d{2}-\d{2}$/.test(s));
+
         const payload = {
           id: id || ('q-' + Date.now()),
           client: document.getElementById('q-client').value.trim(),
@@ -2116,6 +2242,7 @@ Comme ça je mets le dossier à jour de mon côté.`
           montant: Number(document.getElementById('q-montant').value) || 0,
           date: document.getElementById('q-date').value,
           statut: document.getElementById('q-statut').value,
+          relances: relances,
           note: document.getElementById('q-note').value.trim(),
         };
 
@@ -2126,7 +2253,7 @@ Comme ça je mets le dossier à jour de mon côté.`
           showToast('Devis mis à jour');
         } else {
           state.data.devis.unshift(payload);
-          showToast('Devis ajouté au suivi !');
+          showToast('Devis ajouté');
         }
         persistData();
         quoteForm.classList.add('hidden');
@@ -2141,11 +2268,11 @@ Comme ça je mets le dossier à jour de mon côté.`
       });
 
       document.getElementById('btn-export-csv').addEventListener('click', () => {
-        const headers = ['Client', 'Contact', 'Projet', 'Montant HT (€)', 'Date envoi', 'Anciennete', 'Statut', 'Action', 'Note'];
+        const headers = ['Client', 'Contact', 'Projet', 'Montant HT', 'Date envoi', 'Relances faites', 'Prochaine relance', 'Statut', 'Note'];
         const rows = (state.data.devis || []).map(q => {
-          const action = getQuoteAction(q).label;
-          const age = 'J+' + getDaysSince(q.date);
-          return [q.client, q.contact, q.projet, q.montant, q.date, age, q.statut, action, q.note]
+          const next = calculateNextFollowUp(q).nextDate || '';
+          const rels = (q.relances || []).join(' | ');
+          return [q.client, q.contact, q.projet, q.montant, q.date, rels, next, q.statut, q.note]
             .map(cell => `"${String(cell || '').replace(/"/g, '""')}"`)
             .join(';');
         });
@@ -2159,12 +2286,10 @@ Comme ça je mets le dossier à jour de mon côté.`
         link.click();
         document.body.removeChild(link);
         URL.revokeObjectURL(url);
-        showToast('Fichier CSV exporté !');
+        showToast('CSV exporté !');
       });
 
-      /* ============================================================
-         10. VUE 3 : CALCULATEURS 3D
-      ============================================================ */
+      /* ==================== CALCULATEURS 3D ==================== */
       function updateCalc1() {
         const nb = Math.max(0, Number(document.getElementById('calc1-nb').value) || 0);
         const avg = Math.max(0, Number(document.getElementById('calc1-avg').value) || 0);
@@ -2221,7 +2346,6 @@ Comme ça je mets le dossier à jour de mon côté.`
         const totalCost = directMaterialAndConso + machineCost + failCost + humanCost;
         const netMargin = devis - totalCost;
         const marginPct = devis > 0 ? (netMargin / devis) * 100 : 0;
-
         const grossBeforeHuman = devis - (directMaterialAndConso + machineCost + failCost);
         const realHourly = humanH > 0 ? grossBeforeHuman / humanH : 0;
 
@@ -2274,9 +2398,7 @@ Comme ça je mets le dossier à jour de mon côté.`
         document.getElementById(id).addEventListener('input', updateCalc2);
       });
 
-      /* ============================================================
-         11. VUE 4 : PLAYBOOK CHECKLIST & 4-MONTH GOAL
-      ============================================================ */
+      /* ==================== PLAYBOOK & CHECKLIST ==================== */
       function renderChecklist() {
         const container = document.getElementById('checklist-items');
         const checklist = state.data.checklist || {};
@@ -2319,7 +2441,7 @@ Comme ça je mets le dossier à jour de mon côté.`
           document.getElementById('goal-display-text').textContent = `« ${goal.text} »`;
           document.getElementById('goal-display-meta').textContent = goal.date
             ? `Échéance visée : ${goal.date}`
-            : 'Objectif actif — garde le cap chaque semaine.';
+            : 'Objectif actif';
           display.classList.remove('hidden');
           form.classList.add('hidden');
           editBtn.classList.remove('hidden');
@@ -2338,7 +2460,7 @@ Comme ça je mets le dossier à jour de mon côté.`
         state.data.goal = { text, date };
         persistData();
         renderGoal();
-        showToast('Objectif à 4 mois enregistré !');
+        showToast('Objectif validé !');
       });
 
       document.getElementById('btn-edit-goal').addEventListener('click', () => {
@@ -2351,9 +2473,7 @@ Comme ça je mets le dossier à jour de mon côté.`
         document.getElementById('goal-input').focus();
       });
 
-      /* ============================================================
-         12. INITIAL BOOT & AUTO-SYNC ON LOAD
-      ============================================================ */
+      /* ==================== INITIALISATION ==================== */
       function renderAllViews() {
         renderCategoryPills();
         renderMessages();
@@ -2370,7 +2490,6 @@ Comme ça je mets le dossier à jour de mon côté.`
         switchTab('messages');
         updateSyncUI();
 
-        // Auto-sync on page load if token is configured
         if (loadStr(STORAGE_KEYS.GIST_TOKEN)) {
           pullFromGist(false, true);
         }
